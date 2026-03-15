@@ -1,0 +1,128 @@
+/* 全局样式：替换为军事安全主题的暗黑配色+迷彩纹理背景 */
+body{
+  font-family:"Microsoft YaHei",Arial;
+  /* 核心改动：军事深蓝主背景 + 低透明度迷彩纹理（贴合军事主题） */
+  background: #0A1929 url("https://img.icons8.com/ios/100/000000/camouflage.png") repeat;
+  background-opacity: 0.1; /* 纹理低透明度，不干扰内容 */
+  color: #E0E0E0; /* 浅灰色文字，适配暗黑背景 */
+  margin:0;
+  padding:0;
+}
+
+/* 头部英雄区：强化军事硬朗风格 */
+.hero{
+  /* 核心改动：更深的海军蓝 + 军绿边框 */
+  background:#0F2B48;
+  border-bottom: 3px solid #2C5F2D; /* 军绿色底边，增加质感 */
+  color:white;
+  padding:40px;
+  text-align:center;
+  /* 新增：轻微阴影，增强层次感 */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* 主体内容区：保留布局，优化适配 */
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+  display:grid;
+  gap:20px;
+}
+
+/* 卡片模块：军工风格 + 交互效果 */
+.card{
+  /* 核心改动：半透明深蓝背景 + 磨砂玻璃效果 */
+  background: rgba(15, 43, 72, 0.85);
+  backdrop-filter: blur(8px); /* 磨砂玻璃，提升质感 */
+  /* 核心改动：军绿色边框 + 硬朗圆角（替代原圆润风格） */
+  border: 1px solid #2C5F2D;
+  border-radius: 4px; /* 减小圆角，更硬朗 */
+  padding:25px;
+  /* 核心改动：深色阴影，贴合军事风格 */
+  box-shadow:0 6px 18px rgba(0,0,0,0.2);
+  /* 新增：hover交互效果，卡片上浮+发光 */
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+/* 新增：卡片hover效果，模拟“装备激活” */
+.card:hover {
+  transform: translateY(-5px); /* 轻微上浮 */
+  box-shadow: 0 0 20px rgba(44, 95, 45, 0.4); /* 军绿色发光 */
+}
+
+/* 时间线模块：匹配整体军事风格 */
+.timeline{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+/* 时间线子项：优化配色和边框 */
+.time-item{
+  /* 核心改动：替换为深色背景 + 细边框 */
+  background: rgba(10, 25, 41, 0.7);
+  border: 1px solid #4A4A4A; /* 金属灰边框 */
+  padding:15px;
+  border-radius:4px; /* 统一硬朗圆角 */
+  /* 新增：hover高亮 */
+  transition: border-color 0.3s;
+}
+.time-item:hover {
+  border-color: #2C5F2D; /* hover时军绿色边框高亮 */
+}
+
+/* 或者使用容器方案 */
+.chart-wrapper {
+  width: 100%;
+  margin: 15px 0;
+  background: #fafefa;
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.chart-wrapper canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 400px;
+}
+
+/* 页脚：优化配色，贴合整体风格 */
+footer{
+  text-align:center;
+  color:#B0B0B0; /* 浅灰色文字，比原#666更适配暗黑背景 */
+  padding:30px;
+  /* 新增：顶部边框，分隔内容 */
+  border-top: 1px solid #4A4A4A;
+  background: rgba(10, 25, 41, 0.9);
+}
+
+/* 新增：响应式适配，确保手机端显示正常 */
+@media (max-width: 768px) {
+  .hero {
+    padding: 20px; /* 手机端减小头部内边距 */
+  }
+  .card {
+    padding: 15px; /* 手机端减小卡片内边距 */
+  }
+  main {
+    padding: 10px;
+  }
+}
+
+/* 新增：可选 - 返回顶部按钮样式（如需添加） */
+.back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #2C5F2D;
+  border: 1px solid #4A4A4A;
+  color: #E0E0E0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.back-to-top:hover {
+  background: #FF4500; /* 警戒橙，hover高亮 */
+}
